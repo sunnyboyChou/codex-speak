@@ -1,0 +1,22 @@
+name: Attach blind test
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.release.tag_name || 'v1.1.0' }}
+      - name: Upload offline HTML
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name || 'v1.1.0' }}
+        run: |
+          cp docs/index.html blind.html
+          gh release upload "$TAG" blind.html
