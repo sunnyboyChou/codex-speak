@@ -1,0 +1,11 @@
+name: 盲测反馈
+description: 请粘贴结果。最喜欢或最不喜欢哪一题？
+title: "[blind] "
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: 请粘贴结果。最喜欢或最不喜欢哪一题？
+      description: 公开可见，请删除姓名、路径、密钥、公司数据和私人信息。
+    validations:
+      required: true

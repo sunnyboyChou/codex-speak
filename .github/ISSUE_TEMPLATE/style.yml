@@ -1,0 +1,11 @@
+name: 表达反馈
+description: 你问了什么？哪一句卡住了？你会怎么改？
+title: "[style] "
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: 你问了什么？哪一句卡住了？你会怎么改？
+      description: 公开可见，请删除姓名、路径、密钥、公司数据和私人信息。
+    validations:
+      required: true

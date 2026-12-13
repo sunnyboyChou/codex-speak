@@ -1,0 +1,11 @@
+name: 安装问题
+description: 系统、Node 版本、操作步骤和脱敏后的报错
+title: "[install] "
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: 系统、Node 版本、操作步骤和脱敏后的报错
+      description: 公开可见，请删除姓名、路径、密钥、公司数据和私人信息。
+    validations:
+      required: true

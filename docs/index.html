@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪一段更好懂？ · Codex Speak</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#162f2b;font:17px/1.8 system-ui,sans-serif;margin:0}main{max-width:1060px;margin:auto;padding:6vh 5%}header,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #bdcdc4;padding-bottom:18px;letter-spacing:2px;font-size:14px}h1{font-size:clamp(26px,4vw,43px);line-height:1.45;margin:1em 0 .6em}article{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}button,a{font:inherit;cursor:pointer;background:#075c4b;color:white;border:1px solid #075c4b;border-radius:12px;padding:10px 19px;text-decoration:none}button:hover,a:hover{box-shadow:0 0 0 3px #9cdabf}article button{color:inherit;border:1px solid #ccdad2;background:white;padding:26px;text-align:left;white-space:pre-line;display:flex;flex-direction:column}b{color:#087761;margin-bottom:12px}small{display:block;color:#566862;margin:24px 0}textarea{width:100%;height:160px;padding:12px}nav button{background:transparent;color:#075c4b}progress{width:100%;accent-color:#087761}@media(max-width:680px){article{grid-template-columns:1fr}article button{padding:16px}}
+</style>
+<main><header><strong>CODEX SPEAK</strong><span>中文表达盲选　/　01</span></header><section id="app"></section></main>
+<script>
+const bank=[
+['删了缓存，旧价格怎么又回来了？','A 查到了 100 元，还没写缓存。B 把数据库改成 200 元，删了缓存。A 这才把手里的 100 元写回去。','并发读写时，缓存失效可能早于旧值回填，导致缓存与数据库暂时不一致。'],
+['两台机器登录偶尔失效，能确定是 Session 吗？','还不能。先对比正常和掉登录的两次请求。\n\nCookie 没带上，先查浏览器。相同 Session ID 在 A 能查到、在 B 查不到，再查共享存储。','暂时无法确定，建议排查 Session 共享机制、Cookie 配置和负载均衡策略。'],
+['旋转的英文是什么？','动词 rotate，名词 rotation。','可以用 rotate 或 rotation。前者是动词，后者是名词。比如屏幕旋转叫 screen rotation。'],
+['小文件也要异步导出吗？','小文件能很快下完，就让运营点一下直接拿到。月底的大报表容易超时，再放到后台跑，生成后通知。','可以采用同步与异步相结合的导出策略，结合数据规模和任务耗时进行动态分流。'],
+['同事临时插活，怎么回？','先问清截止时间。可以直接说“我下午在做上线检查。你这个明早给可以吗？今天要的话，我们先对一下优先级。”','建议先明确紧急程度，沟通已有工作安排，并在必要时协调优先级。'],
+['JSON 传了 user_id，Java 的 userId 还是空？','先看字段名。JSON 里多了下划线。如果没配命名转换或别名，解析器可能对不上这两个名字。','可能是反序列化时，输入键名与目标属性的命名策略不一致。'],
+['接口花了 3 秒，SQL 才 20 毫秒，时间去哪了？','先看 SQL 开始前花了多久。要是拿连接就等了 2.9 秒，改 SQL 对这次慢请求帮助很小。','需要进一步分析端到端耗时，排查连接获取、网络、业务处理和序列化等环节。'],
+['为什么复合索引 (a,b) 单查 b 没那么方便？','先按 a 排，a 相同才按 b 排。所以 b=5 可能在每个 a 分组里都有一份，没法直接圈成一个连续范围。','复合索引按键的字典序排列，缺少前导列约束时，后续列通常无法直接限定单个扫描区间。'],
+['事务里先插入再发消息，消费者怎么查不到订单？','插入执行完，事务还可能没提交。如果消息先到了，消费者这时用普通读就可能看不到订单。','可能存在消息投递与事务提交的时序竞争，导致消费者读取时记录尚不可见。'],
+['20 分钟的会怎么决定是否延期？','会前把风险发出去。会上先花 5 分钟确认分歧，10 分钟比较两种选择，最后 5 分钟定结论和负责人。','提前同步会议材料，控制议程节奏，确保会议结束时有明确结论和行动项。'],
+['一口锅做三道菜，怎么尽量都热着上桌？','先做耐放的炖菜，盛出来盖好。再炒肉，最后炒青菜。青菜最怕放，出锅就开饭。','按保温能力和口感变化安排烹饪顺序，先做降温后影响较小的菜。'],
+['为什么 CPU 缓存要分层？','小缓存离核心近，常用数据很快就能拿到。没找到再去更大的缓存。这样多数时候拿得快，也能多留些数据。','多级缓存借助访问局部性，在容量、命中率和访问延迟之间取得平衡。']
+]
+const app=document.querySelector('#app')
+let n,i,answers,flip
+function home(){app.innerHTML='<h1>哪一段，你读一遍就懂？</h1><p>每题选更愿意读的那段。没有标准答案，拿不准也可以选持平。</p><button onclick="start(5)">快速体验 · 5 题</button> <button onclick="start(12)">完整体验 · 12 题</button><small>人工编写的对照示例 · 左右随机 · 不联网、不保存，刷新即清空</small>'}
+function start(count){n=count;answers=[];i=0;show()}
+function show(){
+if(i===n)return end()
+flip=Math.random()<.5
+const [q,x,y]=bank[i]
+app.innerHTML='<progress value="'+i+'" max="'+n+'"></progress><h1>'+(i+1)+' / '+n+'　'+q+'</h1><article><button onclick="pick(0)"><b>A</b>'+(flip?y:x)+'</button><button onclick="pick(1)"><b>B</b>'+(flip?x:y)+'</button></article><nav><button onclick="pick(2)">都可以</button><button onclick="pick(3)">都不喜欢</button>'+(i?'<button onclick="i--;answers.pop();show()">上一题</button>':'')+'</nav>'
+window.scrollTo(0,0)}
+function pick(k){answers.push(k<2?k^Number(flip):k);i++;show()}
+function end(){
+const labels=['具体直说','另一种写法','都可以','都不喜欢']
+const report='Codex Speak v1.1.0 / '+n+' 题\n'+labels.map((s,k)=>s+' '+answers.filter(a=>a===k).length).join(' · ')+'\n'+answers.map((a,j)=>'Q'+(j+1)+' '+labels[a]).join('\n')
+app.innerHTML='<h1>你有 '+answers.filter(a=>!a).length+' 次选了具体直说。</h1><p>另一种写法有时更概括，有时多举了例子。这里比较的是这几段文字，不给模型打分。</p><textarea readonly></textarea><nav><button onclick="copyResult(this)">复制结果</button><a href="https://github.com/sunnyboyChou/codex-speak/issues/new/choose" target="_blank" rel="noopener">去 GitHub 反馈</a><button onclick="home()">重来</button></nav><small>只在你主动粘贴并提交后，结果才会公开。</small>'
+app.querySelector('textarea').value=report}
+async function copyResult(b){const t=app.querySelector('textarea');t.select();try{await navigator.clipboard.writeText(t.value);b.textContent='已复制'}catch{b.textContent='请手动复制选中内容'}}
+home()
+</script></html>
