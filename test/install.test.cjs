@@ -36,7 +36,7 @@ for(const src of [undefined,'','中文','\uFEFF# Other\r\nhello\r\n']) test('rou
 test('preserve local changes',t=>{
   const {run,get,f}=setup(t,'old')
   run('install')
-  for(const content of [get()+get(),get().replace('开头','开篇'),get().slice(0,-15),'## 中文回答偏好 · V1.1']) {
+  for(const content of [get()+get(),get().replace('理解成本','阅读成本'),get().slice(0,-15),'## 中文回答偏好 · V1.1']) {
     fs.writeFileSync(f,content)
     run('install',1)
     assert.equal(get(),content)

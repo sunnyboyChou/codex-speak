@@ -32,7 +32,7 @@ window.scrollTo(0,0)}
 function pick(k){answers.push(k<2?k^Number(flip):k);i++;show()}
 function end(){
 const labels=['具体直说','另一种写法','都可以','都不喜欢']
-const report='Codex Speak v1.1.0 / '+n+' 题\n'+labels.map((s,k)=>s+' '+answers.filter(a=>a===k).length).join(' · ')+'\n'+answers.map((a,j)=>'Q'+(j+1)+' '+labels[a]).join('\n')
+const report='Codex Speak v1.2.0 / '+n+' 题\n'+labels.map((s,k)=>s+' '+answers.filter(a=>a===k).length).join(' · ')+'\n'+answers.map((a,j)=>'Q'+(j+1)+' '+labels[a]).join('\n')
 app.innerHTML='<h1>你有 '+answers.filter(a=>!a).length+' 次选了具体直说。</h1><p>另一种写法有时更概括，有时多举了例子。这里比较的是这几段文字，不给模型打分。</p><textarea readonly></textarea><nav><button onclick="copyResult(this)">复制结果</button><a href="https://github.com/sunnyboyChou/codex-speak/issues/new/choose" target="_blank" rel="noopener">去 GitHub 反馈</a><button onclick="home()">重来</button></nav><small>只在你主动粘贴并提交后，结果才会公开。</small>'
 app.querySelector('textarea').value=report}
 async function copyResult(b){const t=app.querySelector('textarea');t.select();try{await navigator.clipboard.writeText(t.value);b.textContent='已复制'}catch{b.textContent='请手动复制选中内容'}}
