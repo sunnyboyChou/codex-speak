@@ -4,7 +4,7 @@
 
 ## 让 Codex 帮忙
 
-> 请查看 https://github.com/sunnyboyChou/codex-speak 的 v1.1.0 安装说明和安装器，预览后安装通用版。保留我的已有指令，遇到冲突先停下，告诉我备份位置。
+> 请查看 https://github.com/sunnyboyChou/codex-speak 首页的 V1.2 安装说明和安装器，预览后安装通用版。保留我的已有指令，遇到冲突先停下，告诉我备份位置。
 
 ## 手动安装
 
@@ -15,19 +15,19 @@
 查看状态
 
 ```sh
-npx --yes --package=https://codeload.github.com/sunnyboyChou/codex-speak/tar.gz/v1.1.0 codex-speak status
+npx --yes --package=https://codeload.github.com/sunnyboyChou/codex-speak/tar.gz/b993878174b733fc0e3e6b22f76f951628530953 codex-speak status
 ```
 
-更新到指定版本并保留当前偏好。以后请把命令里的标签换成目标版本。要切换版本类型，重新运行 install 并指定 `--profile backend` 或 `--profile standard`。
+从 v1.1.0 升级到 v1.2.0 时，安装器保留通用版或后端版的选择。后端版已包含工程解释偏好，若之前在标记区块外手动补充过，升级后请自行核对并合并重复内容。命令固定到 V1.2 的源码提交，后续升级请使用新版首页的安装地址。要切换版本类型，重新运行 install 并指定 `--profile backend` 或 `--profile standard`。
 
 ```sh
-npx --yes --package=https://codeload.github.com/sunnyboyChou/codex-speak/tar.gz/v1.1.0 codex-speak update
+npx --yes --package=https://codeload.github.com/sunnyboyChou/codex-speak/tar.gz/b993878174b733fc0e3e6b22f76f951628530953 codex-speak update
 ```
 
 卸载规则，保留其他内容。如果原先没有文件，会留下空文件。
 
 ```sh
-npx --yes --package=https://codeload.github.com/sunnyboyChou/codex-speak/tar.gz/v1.1.0 codex-speak uninstall
+npx --yes --package=https://codeload.github.com/sunnyboyChou/codex-speak/tar.gz/b993878174b733fc0e3e6b22f76f951628530953 codex-speak uninstall
 ```
 
 每次改写已有文件前，脚本会保存同目录的 `AGENTS.md.<随机编号>.bak`。备份可能包含私人指令，请勿提交。若手动修改过区块，先备份，再手动合并或删除从 codex-speak:start 到 codex-speak:end 的完整区块。不要同时运行多个安装器。

@@ -40,9 +40,9 @@
 >
 > 比如，你只想知道「为什么还能读到旧价格」，Codex 却连修复方案和验收报告都写了。翻翻旧规则，看看有没有一句「每次回答都要写明根因、改动和验收结果」。
 >
-> - **写清什么时候用**。 把上面那句改成「修复完成后，说明改了什么、怎么验证的」。该做的检查照常做，问原因时就专心讲原因。
+> - **写清什么时候用**。把上面那句改成「修复完成后，说明改了什么、怎么验证的」。该做的检查照常做，问原因时就专心讲原因。
 > - **合并重复的要求**。同一个意思留最清楚的一条。如果旧模板和 Codex Speak 有冲突，想想哪些场合才需要固定格式。
-> - **让 Codex 按需读细节**。 通用偏好、授权和安全边界留在全局。项目约定写进项目的 `AGENTS.md`，具体操作放进 Skill 或专题文档，全局写清什么时候去读。
+> - **让 Codex 按需读细节**。通用偏好、授权和安全边界留在全局。项目约定写进项目的 `AGENTS.md`，具体操作放进 Skill 或专题文档，全局写清什么时候去读。
 
 <details>
 <summary><strong>想让 Codex 帮你整理并安装？点这里复制提示词</strong></summary>
@@ -52,7 +52,7 @@
 ```text
 请帮我先整理全局 AGENTS.md，再安装 Codex Speak 通用版。请直接完成修改和验证。
 
-先阅读 https://github.com/sunnyboyChou/codex-speak 的 v1.1.0 安装说明、安装器和对应版本的规则原文，确认我的全局指令文件在哪里。修改前在本机备份，不要上传我的配置。如果还没有 AGENTS.md，直接进入安装步骤。
+先阅读 https://github.com/sunnyboyChou/codex-speak 首页的 V1.2 安装说明、安装器和对应版本的规则原文，确认我的全局指令文件在哪里。修改前在本机备份，不要上传我的配置。如果还没有 AGENTS.md，直接进入安装步骤。
 
 整理时请保留我的原意，不必追求字数越少越好。
 
@@ -62,8 +62,6 @@
 
 整理完再按仓库说明预览并安装。完整保留 Codex Speak 原文，不要改写或重复添加。已有安装时先检查版本和本地修改，避免覆盖我的定制内容。
 
-如果我选的是后端版，请把仓库首页「熟悉技术，也可能不熟悉业务」里的补充规则单独放到 AGENTS.md 的协作原则中，放在安装器管理的区块之外。已有同义规则就合并，不重复添加。
-
 最后回读文件，确认原有约束没有丢失，Codex Speak 只保留一份。简要告诉我改了什么、还有哪些冲突、备份在哪里，以及如何恢复。
 ```
 
@@ -72,14 +70,16 @@
 **通用版**适合日常使用，根据你对话题的熟悉程度调整讲法。
 
 ```sh
-npx --yes --package=https://codeload.github.com/sunnyboyChou/codex-speak/tar.gz/v1.1.0 codex-speak install
+npx --yes --package=https://codeload.github.com/sunnyboyChou/codex-speak/tar.gz/b993878174b733fc0e3e6b22f76f951628530953 codex-speak install
 ```
 
-**后端版**是我自己在用的 V1.1 原文。默认你熟悉常见后端术语，排查时保留字段名、方法名和日志。两条命令选一条就好。
+**后端版**是我自己在用的 V1.2 原文。默认你熟悉常见后端术语，排查时保留字段名、方法名和日志。两条命令选一条就好。
 
 ```sh
-npx --yes --package=https://codeload.github.com/sunnyboyChou/codex-speak/tar.gz/v1.1.0 codex-speak install --profile backend
+npx --yes --package=https://codeload.github.com/sunnyboyChou/codex-speak/tar.gz/b993878174b733fc0e3e6b22f76f951628530953 codex-speak install --profile backend
 ```
+
+已经用安装器装过 V1.1？按[升级说明](INSTALL.md#命令行管理)运行 `update`，会保留之前选择的版本类型。
 
 **新开一个 Codex 对话**，问它你最近遇到的一个难题。也可以试试这道。
 
@@ -103,11 +103,7 @@ npx --yes --package=https://codeload.github.com/sunnyboyChou/codex-speak/tar.gz/
 >
 > 这次查询跑了 8 秒，页面只等 3 秒。你看到超时提示时，数据库还在算。
 
-如果你也经常要追问「为什么要做这一步」，可以把下面这条放到 `AGENTS.md` 的协作原则里。用上面的提示词选择后端版，Codex 会帮你加上。直接运行 v1.1.0 安装命令时，需要自己把它加在 `<!-- codex-speak:end -->` 之后。
-
-```text
-默认我熟悉常见技术概念，但不要默认我了解当前业务链路、代码实现和设计背景。解释业务逻辑或排查问题时，从我看到的现象讲起。遇到不直观的步骤，第一次回答就说清为什么要做这一步、当时已知哪些条件、实际做了什么，以及这怎样导致眼前的结果。如果有条件没用上，点明漏在哪一步，必要时对照用上后的过程。用代码、日志或数据印证判断，假设的例子要标明。简单问题直接答，不必逐项展开。
-```
+这条偏好已经写进 [V1.2 后端版](profiles/backend.md)。如果你以前手动加过同样的补充，升级后可以对照新版，删掉重复的部分。安装器会保留你在标记区块外写的内容。
 
 ## 简单的问题呢？
 
@@ -134,7 +130,7 @@ npx --yes --package=https://codeload.github.com/sunnyboyChou/codex-speak/tar.gz/
 
 ## 你来选，哪种回答更好？
 
-[下载单文件盲测页](https://github.com/sunnyboyChou/codex-speak/releases/download/v1.1.0/blind.html)，用浏览器打开。可以只做 5 题，也可以做完 12 题。左右顺序随机，结果只留在当前页面，最后由你决定要不要分享。
+[下载单文件盲测页](https://github.com/sunnyboyChou/codex-speak/raw/b993878174b733fc0e3e6b22f76f951628530953/docs/index.html)，用浏览器打开。可以只做 5 题，也可以做完 12 题。左右顺序随机，结果只留在当前页面，最后由你决定要不要分享。
 
 **最想收到的反馈，是你读到哪一句卡住了。** [提交一条反馈](https://github.com/sunnyboyChou/codex-speak/issues/new/choose) 时，贴一道脱敏后的问题和那一句话就够了。
 
